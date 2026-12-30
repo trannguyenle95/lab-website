@@ -40,5 +40,5 @@ Then open http://localhost:8000. Opening `index.html` directly from disk will no
 
 ## Hosting
 
-The site is deployed with Cloudflare Pages (or Netlify) from this private repository. Every push to `main` goes live automatically.
-Build settings: framework preset **None**, build command **empty**, output directory **`/`**.
+The site is served by GitHub Pages from the `main` branch (root folder). Every push to `main` goes live automatically within a minute or two.
+The `.nojekyll` file tells GitHub Pages to serve the files as they are, without a Jekyll build.
