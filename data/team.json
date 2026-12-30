@@ -1,0 +1,56 @@
+{
+  "people": [
+    {
+      "name": "Tran Nguyen Le",
+      "role": "Principal investigator",
+      "initials": "TNL",
+      "pi": true,
+      "photo": "",
+      "bio": "Tran is Tenure-Track Assistant Professor in Robotics and AI at DTU Engineering Technology. He earned his doctorate at Aalto University, followed by a postdoc in the Intelligent Robotics Group there and industry work at Elekta, before starting the group at DTU in 2025.",
+      "cv": true,
+      "links": {
+        "email": "mailto:tngle@dtu.dk",
+        "scholar": "https://scholar.google.fi/citations?user=aojXkrkAAAAJ&hl=en",
+        "github": "https://github.com/trannguyenle95",
+        "linkedin": ""
+      }
+    },
+    {
+      "name": "Postdoc name",
+      "role": "Postdoc",
+      "initials": "PD",
+      "placeholder": true,
+      "photo": "",
+      "bio": "Short bio: background, expertise and current research in the group.",
+      "links": {}
+    },
+    {
+      "name": "PhD student name",
+      "role": "PhD student",
+      "initials": "PhD",
+      "placeholder": true,
+      "photo": "",
+      "bio": "Short bio: research topic, co-supervisors and project.",
+      "links": {}
+    }
+  ],
+  "showComingSoon": true,
+  "msc": [
+    { "name": "", "topic": "" },
+    { "name": "", "topic": "" },
+    { "name": "", "topic": "" }
+  ],
+  "collaborators": [
+    "Ville Kyrki, Aalto University",
+    "Fares J. Abu-Dakka",
+    "Jens Lundell",
+    "Eric Hannus",
+    "Francesco Verdoja",
+    "Khuyen Pham"
+  ],
+  "partners": [
+    "Hyletic AI",
+    "HIVE Robots",
+    "VinRobotics"
+  ]
+}

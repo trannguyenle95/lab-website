@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROLAI · Robot Learning and Embodied AI</title>
+<meta name="claude:search" content="Multi-page website for ROLAI, an embodied AI and robot learning research group at the Technical University of Denmark, working on robotic manipulation for homes and hospitals. Visitors explore a research diagram with clickable topics and their papers, a team page with member cards and alumni, an academic CV, news and a searchable publication list. An academic lab homepage with an animated hero where one manipulation policy takes vision, language, force and tactile input and drives a robot arm in a kitchen, a humanoid in a hospital and a mobile manipulator at home.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, precise academic lab — a place you'd want to do a PhD.
+   IDEA: embodied AI in everyday places — one policy, sensed inputs in, actions out, to robots in kitchen, ward and home.
+   PICTURE: animated schematic with domain scenes; research as a hub diagram with orbiting topic cards.
+   COLOUR and TYPE: white ground, graphite ink, DTU red accent, steel-blue support; Archivo wide + Inter.
+   LAYOUT: concise home (hero, research hub, three doors, news); separate views for topics, team, CV, papers, news, join. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111315);--alt:light-dark(#f4f4f5,#181b1e);--ink:light-dark(#16181b,#eceef0);--mute:light-dark(#5a6068,#9aa1a9);--line:light-dark(#e0e2e6,#2a2e33);--red:light-dark(#a01010,#ff6a5e);--tint:light-dark(#fbeeee,#2a1a1a);--steel:light-dark(#2f5d8a,#7fb0e0);--card:light-dark(#ffffff,#1a1d20);--metal:light-dark(#6b7580,#8d97a2);--dk:light-dark(#3a4148,#c3cad1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,54px);font-weight:800}h2{font-size:clamp(28px,3.6vw,42px);font-weight:800;margin-bottom:12px}h3{font-size:19px;font-weight:700}
+a{color:var(--red)}p{margin:0 0 12px}
+.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}.in{max-width:1240px;margin:0 auto}.ctr{text-align:center}.ctr .lead{margin-inline:auto}
+.alt{background:var(--alt)}.lead{color:var(--mute);max-width:66ch;font-size:17px}.note{font-size:13px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:none;font-size:15px;cursor:pointer}
+.btn.p{background:var(--red);border-color:var(--red);color:#fff}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--steel);outline-offset:2px}
+[data-view][hidden]{display:none}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;font:800 17px Archivo,sans-serif;font-stretch:112%;color:var(--ink);text-decoration:none;flex:none}
+.brand svg{width:28px;height:28px}
+.links{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;padding:10px 12px;border-radius:8px}
+.links a:hover,.links a[aria-current=page]{background:var(--alt)}.links a[aria-current=page]{color:var(--red);font-weight:600}
+@media(max-width:760px){nav .in{flex-wrap:wrap;gap:4px}.links{margin-left:0;width:100%}}
+</style>
+<nav><div class="in">
+  <a class="brand" href="#home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--red)"/><circle cx="16" cy="10" r="4" fill="#fff"/><path d="M16 14v4M16 18L7 25M16 18v8M16 18l9 7" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>ROLAI</a>
+  <div class="links"><a href="#home" data-nav="home">Home</a><a href="#research" data-nav="research">Research</a><a href="#team" data-nav="team">Team</a><a href="#publications" data-nav="publications">Publications</a><a href="#news" data-nav="news">News</a><a href="#join" data-nav="join">Join us</a></div>
+</div></nav>
+
+<main>
+<!-- ============ HOME ============ -->
+<div data-view="home">
+<style>
+.hero{background:linear-gradient(180deg,var(--bg),var(--alt));padding-block:clamp(32px,5vw,64px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.kick{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.kick span{font-size:13.5px;font-weight:600;padding:4px 12px;border-radius:99px;background:var(--tint);color:var(--red)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.art svg{display:block;width:100%;height:auto}
+.pnl{transition:stroke .4s,stroke-width .4s}.pnl.on{stroke:var(--red);stroke-width:3}
+.wire{transition:stroke .4s,opacity .4s;opacity:.35}.wire.on{stroke:var(--red);opacity:1}
+.armR{transform-origin:72px 450px;animation:arm 3.6s ease-in-out infinite}
+.armF{transform-origin:118px 384px;animation:fore 3.6s ease-in-out infinite}
+.huB{animation:walk 6s ease-in-out infinite}
+.huA{transform-origin:296px 372px;animation:lift 3s ease-in-out infinite}
+.mmB{animation:drive 5s ease-in-out infinite}
+.mmA{transform-origin:497px 398px;animation:reach 5s ease-in-out infinite}
+.beat{stroke-dasharray:60;animation:beat 1.6s linear infinite}
+@keyframes arm{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(8deg)}}
+@keyframes fore{0%,100%{transform:rotate(10deg)}50%{transform:rotate(-8deg)}}
+@keyframes walk{0%,100%{transform:translateX(0)}50%{transform:translateX(14px)}}
+@keyframes lift{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg)}}
+@keyframes drive{0%,100%{transform:translateX(0)}50%{transform:translateX(22px)}}
+@keyframes reach{0%,40%,100%{transform:rotate(0)}60%,80%{transform:rotate(-12deg)}}
+@keyframes beat{to{stroke-dashoffset:-120}}
+@media(max-width:900px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band hero"><div class="in">
+  <div>
+    <p style="font-weight:600;color:var(--mute);margin:0 0 12px">ROLAI · Robot Learning and Embodied AI · DTU</p><div class="kick"><span>Embodied AI</span><span>Robot learning</span><span>Robotic manipulation</span></div>
+    <h1>Embodied AI for robots that assist people in everyday life</h1>
+    <p class="lead" style="margin-top:18px">Our ultimate goal is to empower robots to autonomously and robustly perform human-like, complex manipulation skills in human-centric environments such as homes and hospitals, so they can assist people in their daily lives.</p>
+    <div class="cta"><a class="btn p" href="#research">Explore our research</a><a class="btn" href="#join">Join the lab</a></div>
+  </div>
+  <div class="art" aria-label="Animation: vision, language, force and tactile inputs feed one generalist robotic manipulation policy, whose actions drive a robot arm in a kitchen, a humanoid in a hospital and a mobile manipulator at home.">
+    <svg id="heroSvg" viewBox="0 0 640 520" role="img">
+      <defs>
+        <pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="var(--line)"/></pattern>
+        <pattern id="tile" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" style="fill:light-dark(#eef3f6,#20262b)"/><path d="M12 0H0V12" fill="none" style="stroke:light-dark(#d5dde3,#2f373e)"/></pattern>
+        <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="var(--mute)"/></marker>
+        <clipPath id="c0"><rect x="20" y="270" width="190" height="230" rx="14"/></clipPath>
+        <clipPath id="c1"><rect x="225" y="270" width="190" height="230" rx="14"/></clipPath>
+        <clipPath id="c2"><rect x="430" y="270" width="190" height="230" rx="14"/></clipPath>
+      </defs>
+      <rect width="640" height="520" rx="22" fill="var(--card)"/><rect width="640" height="520" rx="22" fill="url(#g)" opacity=".6"/>
+      <!-- inputs -->
+      <g font-family="Inter">
+        <rect x="16" y="12" width="104" height="50" rx="12" fill="var(--bg)" stroke="var(--line)"/>
+        <text x="30" y="31" font-size="11.5" fill="var(--mute)">Vision</text>
+        <g transform="translate(30 38)"><rect width="30" height="16" rx="4" fill="var(--dk)"/><circle cx="9" cy="8" r="4.5" fill="var(--steel)"/><circle cx="21" cy="8" r="4.5" fill="var(--steel)"/></g>
+        <text x="66" y="51" font-size="12.5" font-weight="600" fill="var(--ink)">RGB-D</text>
+        <rect x="130" y="12" width="290" height="50" rx="12" fill="var(--ink)"/>
+        <text x="146" y="31" font-size="11.5" fill="var(--bg)" opacity=".7">Language</text>
+        <text id="instr" x="146" y="51" font-size="14" font-weight="600" fill="var(--bg)">“Hand me the cup”</text>
+        <rect x="430" y="12" width="92" height="50" rx="12" fill="var(--bg)" stroke="var(--line)"/>
+        <text x="444" y="31" font-size="11.5" fill="var(--mute)">Force</text>
+        <path d="M446 48h26M466 42l8 6-8 6" stroke="var(--steel)" stroke-width="2.5" fill="none" stroke-linecap="round"/><text x="480" y="52" font-size="12.5" font-weight="600" fill="var(--ink)">F/T</text>
+        <rect x="532" y="12" width="92" height="50" rx="12" fill="var(--bg)" stroke="var(--line)"/>
+        <text x="546" y="31" font-size="11.5" fill="var(--mute)">Tactile</text>
+        <g fill="var(--steel)"><circle cx="550" cy="46" r="2.5"/><circle cx="558" cy="46" r="2.5"/><circle cx="566" cy="46" r="2.5"/><circle cx="550" cy="53" r="2.5"/><circle cx="558" cy="53" r="2.5"/><circle cx="566" cy="53" r="2.5"/></g>
+        <text x="576" y="52" font-size="12.5" font-weight="600" fill="var(--ink)">skin</text>
+      </g>
+      <g stroke="var(--mute)" stroke-width="1.5" fill="none" marker-end="url(#ah)">
+        <path d="M68 62C68 80 220 78 250 92"/><path d="M275 62V90"/><path d="M476 62C476 80 410 80 395 92"/><path d="M578 62C578 84 430 82 410 98"/>
+      </g>
+      <!-- policy -->
+      <rect x="190" y="94" width="260" height="66" rx="16" fill="var(--red)"/>
+      <text x="320" y="121" text-anchor="middle" font-family="Archivo" font-stretch="112%" font-weight="800" font-size="17" fill="#fff">Generalist Robotic</text>
+      <text x="320" y="143" text-anchor="middle" font-family="Archivo" font-stretch="112%" font-weight="800" font-size="17" fill="#fff">Manipulation Policy</text>
+      <!-- action wires -->
+      <g fill="none" stroke-width="2.5" stroke="var(--steel)">
+        <path id="w0" class="wire" d="M280 160C260 220 120 220 115 270"/>
+        <path id="w1" class="wire" d="M320 160V270"/>
+        <path id="w2" class="wire" d="M360 160C380 220 520 220 525 270"/>
+      </g>
+      <g fill="var(--red)">
+        <circle r="5"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#w0"/></animateMotion></circle>
+        <circle r="5"><animateMotion dur="1.8s" begin="-1.2s" repeatCount="indefinite"><mpath href="#w1"/></animateMotion></circle>
+        <circle r="5"><animateMotion dur="1.8s" begin="-.6s" repeatCount="indefinite"><mpath href="#w2"/></animateMotion></circle>
+      </g>
+      <rect x="282" y="196" width="76" height="24" rx="12" fill="var(--bg)" stroke="var(--line)"/>
+      <text x="320" y="212" text-anchor="middle" font-family="Inter" font-size="12.5" font-weight="600" fill="var(--ink)">Actions</text>
+
+      <!-- KITCHEN -->
+      <g clip-path="url(#c0)">
+        <rect x="20" y="270" width="190" height="230" style="fill:light-dark(#fbf6ee,#22201b)"/>
+        <rect x="120" y="340" width="90" height="90" fill="url(#tile)"/>
+        <g style="fill:light-dark(#d9c6a5,#5b4c36);stroke:light-dark(#bfa67c,#7a6648)"><rect x="118" y="300" width="44" height="36" rx="3"/><rect x="164" y="300" width="44" height="36" rx="3"/></g>
+        <path d="M152 318v6M172 318v6" stroke-width="2" stroke-linecap="round" style="stroke:light-dark(#8a7350,#bfa67c)"/>
+        <rect x="20" y="478" width="190" height="22" style="fill:light-dark(#e7ddcc,#2c2822)"/>
+      </g>
+      <rect x="126" y="430" width="84" height="48" stroke="var(--line)" style="fill:light-dark(#e9edf1,#2a3036)"/>
+      <rect x="122" y="426" width="88" height="6" rx="2" fill="var(--dk)"/>
+      <rect x="132" y="422" width="26" height="4" rx="1" fill="var(--ink)"/>
+      <path d="M170 412h16l-2 14h-12z" fill="var(--steel)"/>
+      <rect x="48" y="458" width="48" height="20" rx="5" fill="var(--dk)"/>
+      <g class="armR">
+        <path d="M66 448L112 380l12 8-46 68z" fill="var(--metal)"/>
+        <circle cx="72" cy="450" r="10" fill="var(--red)"/>
+        <g class="armF"><path d="M116 378L160 396l-4 11-44-18z" fill="var(--metal)"/><circle cx="118" cy="384" r="8" fill="var(--red)"/>
+        <path d="M158 394v-8M158 406v8M156 386h10M156 414h10" stroke="var(--dk)" stroke-width="4" stroke-linecap="round"/></g>
+      </g>
+
+      <!-- HOSPITAL -->
+      <g clip-path="url(#c1)">
+        <rect x="225" y="270" width="190" height="230" style="fill:light-dark(#eef6f5,#17211f)"/>
+        <path d="M225 300h18v178h-18z" style="fill:light-dark(#cfe6e2,#23332f)"/><path d="M232 300v178M238 300v178" style="stroke:light-dark(#b5d6d0,#2e4540)"/>
+        <rect x="225" y="478" width="190" height="22" style="fill:light-dark(#dfeceb,#1f2b29)"/>
+      </g>
+      <rect x="352" y="306" width="54" height="34" rx="4" fill="var(--dk)"/>
+      <path class="beat" d="M356 326h10l4-10 5 18 4-12 3 4h20" stroke="#3ccf91" stroke-width="2" fill="none"/>
+      <rect x="250" y="304" width="20" height="20" rx="4" fill="var(--bg)" stroke="var(--line)"/><path d="M260 308v12M254 314h12" stroke="var(--red)" stroke-width="3"/>
+      <rect x="340" y="440" width="68" height="30" rx="5" fill="var(--bg)" stroke="var(--line)"/><rect x="344" y="432" width="20" height="10" rx="4" style="fill:light-dark(#cfe6e2,#2e4540)"/>
+      <path d="M338 430v40M410 432v38" stroke="var(--metal)" stroke-width="3"/><path d="M342 470v8M404 470v8" stroke="var(--metal)" stroke-width="3"/>
+      <path d="M252 340v138M244 478h16" stroke="var(--metal)" stroke-width="2.5"/><rect x="246" y="344" width="12" height="18" rx="3" stroke="var(--metal)" style="fill:light-dark(#cfe6f7,#3a5266)"/>
+      <g class="huB">
+        <circle cx="282" cy="352" r="12" fill="var(--dk)"/><rect x="274" y="348" width="16" height="5" rx="2" fill="var(--steel)"/>
+        <rect x="268" y="366" width="28" height="50" rx="8" fill="var(--metal)"/>
+        <rect x="270" y="416" width="10" height="60" rx="4" fill="var(--dk)"/><rect x="284" y="416" width="10" height="60" rx="4" fill="var(--dk)"/>
+        <rect x="260" y="370" width="8" height="40" rx="4" fill="var(--dk)"/>
+        <g class="huA"><path d="M292 368l34 10-3 8-34-10z" fill="var(--dk)"/><rect x="318" y="372" width="30" height="5" rx="2" fill="var(--steel)"/><circle cx="330" cy="367" r="4" fill="var(--red)"/></g>
+      </g>
+
+      <!-- HOME -->
+      <g clip-path="url(#c2)">
+        <rect x="430" y="270" width="190" height="230" style="fill:light-dark(#f3f1fa,#1d1b24)"/>
+        <rect x="446" y="300" width="56" height="44" rx="3" stroke="var(--metal)" stroke-width="2" style="fill:light-dark(#d8ecfb,#22344a)"/><path d="M474 300v44M446 322h56" stroke="var(--metal)" stroke-width="2"/>
+        <rect x="430" y="478" width="190" height="22" style="fill:light-dark(#e4dccf,#2a2620)"/>
+        <ellipse cx="500" cy="482" rx="56" ry="5" style="fill:light-dark(#d9cfe9,#332c42)"/>
+      </g>
+      <rect x="566" y="346" width="42" height="132" rx="3" stroke="var(--line)" stroke-width="2" style="fill:light-dark(#e8dcc8,#3a3328)"/>
+      <path d="M566 386h42M566 426h42" stroke="var(--line)" stroke-width="2"/>
+      <rect x="576" y="370" width="22" height="16" rx="2" fill="var(--steel)"/><path d="M587 373v10M582 378h10" stroke="#fff" stroke-width="2"/>
+      <rect x="572" y="410" width="10" height="16" rx="2" fill="var(--red)"/><rect x="586" y="414" width="14" height="12" rx="2" fill="var(--metal)"/>
+      <path d="M580 346c-4-12 2-18 8-20M588 346c2-10 8-14 14-14M584 346c0-8-4-14-10-16" stroke="#3f8f5e" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <rect x="576" y="336" width="20" height="10" rx="2" style="fill:light-dark(#c4835a,#9a6a4a)"/>
+      <g class="mmB">
+        <rect x="458" y="450" width="72" height="20" rx="6" fill="var(--dk)"/>
+        <circle cx="472" cy="472" r="6" fill="var(--ink)"/><circle cx="516" cy="472" r="6" fill="var(--ink)"/>
+        <rect x="490" y="392" width="12" height="58" rx="3" fill="var(--metal)"/>
+        <rect x="484" y="368" width="24" height="16" rx="5" fill="var(--dk)"/><circle cx="496" cy="376" r="4" fill="var(--steel)"/>
+        <g class="mmA"><path d="M497 394l50-4 1 9-50 4z" fill="var(--metal)"/><circle cx="497" cy="398" r="6" fill="var(--red)"/>
+        <path d="M548 388h8M548 402h8" stroke="var(--dk)" stroke-width="4" stroke-linecap="round"/></g>
+      </g>
+
+      <!-- panel frames + labels -->
+      <g fill="none" stroke="var(--line)" stroke-width="1.5">
+        <rect id="p0" class="pnl" x="20" y="270" width="190" height="230" rx="14"/>
+        <rect id="p1" class="pnl" x="225" y="270" width="190" height="230" rx="14"/>
+        <rect id="p2" class="pnl" x="430" y="270" width="190" height="230" rx="14"/>
+      </g>
+      <g font-family="Inter" font-size="12.5" font-weight="600" fill="var(--ink)">
+        <rect x="30" y="278" width="80" height="20" rx="10" fill="var(--bg)"/><text x="40" y="292">Kitchen</text>
+        <rect x="235" y="278" width="84" height="20" rx="10" fill="var(--bg)"/><text x="245" y="292">Hospital</text>
+        <rect x="440" y="278" width="62" height="20" rx="10" fill="var(--bg)"/><text x="450" y="292">Home</text>
+      </g>
+      <g font-family="Inter" font-size="11" fill="var(--mute)" text-anchor="end">
+        <text x="202" y="292">arm</text><text x="407" y="292">humanoid</text><text x="612" y="292">mobile manip.</text>
+      </g>
+    </svg>
+  </div>
+</div></header>
+
+<style>
+.hub{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto auto auto;gap:34px 28px;align-items:center;justify-items:center;margin-top:36px}
+.hub>svg{position:absolute;inset:0;width:100%;height:100%;z-index:0;overflow:visible}
+.nd{position:relative;z-index:1;width:min(100%,290px);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;text-align:center;text-decoration:none;color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.06);transition:transform .2s,border-color .2s}
+.nd:hover{transform:translateY(-3px);border-color:var(--red)}
+.nd .ic,.core .ic{width:48px;height:48px;border-radius:12px;background:var(--tint);display:grid;place-items:center;margin:0 auto 14px}
+.nd .ic svg,.core .ic svg{width:26px;height:26px}
+.nd p{font-size:14.5px;color:var(--mute);margin:8px 0 10px}.nd .go{font-size:14px;font-weight:600;color:var(--red)}
+.n0{grid-column:2;grid-row:1}.n1{grid-column:3;grid-row:2}.n2{grid-column:2;grid-row:3}.n3{grid-column:1;grid-row:2}
+.core{grid-column:2;grid-row:2;position:relative;z-index:1;width:min(100%,330px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 40%,var(--card),var(--tint));border:6px solid color-mix(in srgb,var(--red) 18%,transparent);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:34px;box-shadow:0 14px 40px rgba(160,16,16,.12)}
+.core h3{font-size:clamp(19px,2vw,23px)}.core p{font-size:14.5px;color:var(--mute);margin:10px 0 0}
+@media(max-width:820px){.hub{grid-template-columns:minmax(0,1fr);gap:16px}.hub>svg{display:none}.n0,.n1,.n2,.n3,.core{grid-column:1;grid-row:auto}.core{order:-1;aspect-ratio:auto;border-radius:20px;width:100%}.nd{width:100%}}
+</style>
+<section class="band"><div class="in ctr">
+  <h2>Research focus</h2>
+  <p class="lead">Embodied AI that lets robots learn, perceive and manipulate in the places people live and heal. Click a topic to see its papers.</p>
+  <div class="hub" data-hub></div>
+</div></section>
+
+<style>
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.door{display:flex;flex-direction:column;gap:6px;padding:26px;border-radius:16px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);min-height:190px;transition:border-color .2s}
+.door:hover{border-color:var(--red)}
+.door b{font:800 clamp(30px,3.4vw,40px)/1 Archivo,sans-serif;font-stretch:112%;color:var(--red)}
+.door h3{font-size:22px}.door p{color:var(--mute);font-size:15px;margin:0}.door .go{margin-top:auto;font-weight:600;font-size:14.5px;color:var(--red)}
+</style>
+<section class="band alt"><div class="in doors">
+  <a class="door" href="#team"><b>25+</b><h3>Team</h3><p>The group leader, postdocs, PhD and M.Sc. researchers, and alumni.</p><span class="go">Meet the team →</span></a>
+  <a class="door" href="#publications"><b id="pubN">25</b><h3>Publications</h3><p>Papers at ICML, ICRA, IROS, RA-L and more, searchable by topic.</p><span class="go">Browse publications →</span></a>
+  <a class="door" href="#join"><b>Open</b><h3>Join us</h3><p>PhD, postdoc, thesis and visiting positions in robot learning.</p><span class="go">See opportunities →</span></a>
+</div></section>
+
+<section class="band"><div class="in">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px"><h2 style="margin:0">Latest news</h2><a class="btn" href="#news">All news</a></div>
+  <ul class="news" id="homeNews"></ul>
+</div></section>
+</div>
+
+<!-- ============ RESEARCH OVERVIEW ============ -->
+<style>
+.ph{background:var(--alt);padding-block:clamp(36px,5vw,64px)}
+.back{display:inline-block;margin-bottom:14px;font-weight:600;text-decoration:none}
+</style>
+<div data-view="research" hidden>
+  <header class="band ph"><div class="in"><h1>Research</h1><p class="lead" style="margin-top:14px">Our ultimate goal is to empower robots to autonomously and robustly perform human-like, complex manipulation skills in human-centric environments such as homes and hospitals. Four connected directions get us there.</p></div></header>
+  <section class="band"><div class="in ctr"><div class="hub" data-hub style="margin-top:0"></div></div></section>
+</div>
+
+<!-- ============ TOPIC PAGE ============ -->
+<style>
+.th{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start}
+.th .ic{width:64px;height:64px;border-radius:16px;background:var(--tint);display:grid;place-items:center}.th .ic svg{width:36px;height:36px}
+.cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.qs{padding-left:20px;margin:8px 0 0}.qs li{margin-bottom:8px}
+.side{background:var(--alt);border-radius:16px;padding:22px}
+.side .pj{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}.side .pj:last-child{border:0}
+.side .pj span{display:block;font-size:13px;color:var(--mute)}
+.tnav{display:flex;flex-wrap:wrap;gap:8px;margin-top:36px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}.th{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div data-view="topic" hidden>
+  <header class="band ph"><div class="in">
+    <a class="back" href="#research">← All research</a>
+    <div class="th"><div class="ic" id="tIc"></div><div><h1 id="tTitle"></h1><p class="lead" id="tLead" style="margin-top:12px"></p></div></div>
+  </div></header>
+  <section class="band"><div class="in cols">
+    <div><div id="tBody"></div><h3 style="margin-top:24px">Questions we ask</h3><ul class="qs" id="tQs"></ul></div>
+    <aside class="side"><h3>Related projects</h3><div id="tProj"></div></aside>
+  </div></section>
+  <section class="band alt"><div class="in">
+    <h2>Papers on this topic</h2><p class="note" id="tCount"></p>
+    <div id="tPubs"></div>
+    <div class="tnav" id="tNav"></div>
+  </div></section>
+</div>
+
+<!-- ============ TEAM ============ -->
+<style>
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:24px;margin-top:22px}
+.mc{display:grid;grid-template-columns:190px minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.05);min-height:300px}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.photo{background:linear-gradient(160deg,#c9ced4,#8e979f);display:grid;place-items:center;color:#fff;font:800 52px Archivo,sans-serif;font-stretch:112%;position:relative}
+.photo.pi{background:linear-gradient(160deg,#b52a2a,#5a0000)}
+.photo.soon{background:var(--tint);color:var(--red);font-size:28px;letter-spacing:4px}
+.photo small{position:absolute;inset:auto 0 0;background:var(--red);color:#fff;font:600 12.5px Inter,sans-serif;text-align:center;padding:6px;letter-spacing:0}
+.mb{padding:26px 28px;display:flex;flex-direction:column}
+.mb h3{font:600 24px Inter,sans-serif;letter-spacing:-.01em}
+.role{color:var(--red);font-size:13.5px;font-weight:500;text-transform:uppercase;letter-spacing:.04em;margin:2px 0 14px}
+.mb p{color:var(--mute);font-size:15px}.mb p.role{color:var(--red)}
+.mf{display:flex;align-items:center;gap:6px;margin-top:auto;padding-top:10px}
+.mf .cv{font-weight:700;font-size:14px;color:var(--ink);text-decoration:none;margin-right:auto;display:inline-flex;align-items:center;gap:4px;min-height:40px}
+.mf .ico{width:40px;height:40px;display:grid;place-items:center;color:var(--mute);border-radius:8px}
+.mf .ico:hover{color:var(--red);background:var(--alt)}.mf .ico svg{width:20px;height:20px}
+.mf .sp{margin-right:auto}
+.msc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:14px;margin-top:18px}
+.m{border:1.5px dashed var(--line);border-radius:14px;padding:16px;text-align:center;color:var(--mute);font-size:14px;background:var(--card)}
+.m .phc{width:64px;height:64px;border-radius:50%;background:var(--alt);margin:0 auto 10px;display:grid;place-items:center;font-weight:700}
+.m b{display:block;color:var(--ink);font-size:15px}
+.chipset{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chipset span{padding:6px 12px;border-radius:8px;background:var(--card);border:1px solid var(--line);font-size:14px}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mute);font-weight:600;background:var(--alt)}
+td.y{white-space:nowrap}
+.sh{margin-top:52px}
+@media(max-width:560px){.mc{grid-template-columns:minmax(0,1fr)}.photo{aspect-ratio:16/10}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:calc(8em + 14px)}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}}
+</style>
+<div data-view="team" hidden>
+  <header class="band ph"><div class="in ctr"><h1>Our team</h1><p class="lead" style="margin-top:14px">A group of researchers combining robotics, machine learning and AI to build robots that help people. Since 2022 we have advised 3 PhD students, 10 M.Sc. and more than 15 B.Sc. students.</p></div></header>
+  <section class="band"><div class="in">
+    <h2>Principal investigator & researchers</h2>
+    <div class="tg" id="core"></div>
+    
+
+    <h2 class="sh">M.Sc. students</h2>
+    <div class="msc" id="msc"></div>
+
+    <h2 class="sh">Alumni</h2>
+    
+    <table class="stack"><thead><tr><th>Name</th><th>Degree</th><th>Thesis</th><th>Year</th><th>Now at</th></tr></thead>
+      <tbody id="alumni"></tbody></table>
+
+    <h2 class="sh" style="font-size:24px">Frequent collaborators</h2>
+    <div class="chipset" id="collab"></div>
+    <h2 style="font-size:24px;margin-top:28px">Industry partners</h2>
+    <div class="chipset" id="partners"></div>
+  </div></section>
+</div>
+
+<!-- ============ CV ============ -->
+<style>
+.cvh{display:grid;grid-template-columns:180px minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center}
+.cvh .photo{aspect-ratio:1;border-radius:16px}
+.cvh .role{margin-bottom:10px}
+.cvl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cvl a,.cvl span{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border:1px solid var(--line);border-radius:99px;text-decoration:none;color:var(--ink);font-size:14px;background:var(--card)}
+.cvs{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(16px,3vw,48px);padding:30px 0;border-top:1px solid var(--line)}
+.cvs>h2{font-size:22px;margin:0}
+.ent{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;padding:8px 0 14px}
+.ent .d{font:700 14px Archivo,sans-serif;font-stretch:112%;color:var(--red);white-space:nowrap}
+.ent b{display:block}.ent span{color:var(--mute);font-size:15px}
+.cvs ul{margin:0;padding-left:18px}.cvs li{margin-bottom:6px}
+@media(max-width:700px){.cvs{grid-template-columns:minmax(0,1fr)}.ent{grid-template-columns:minmax(0,1fr);gap:0}.cvh{grid-template-columns:minmax(0,1fr)}.cvh .photo{max-width:150px}}
+</style>
+<div data-view="cv" hidden>
+  <header class="band ph"><div class="in">
+    <a class="back" href="#team">← Team</a>
+    <div class="cvh">
+      <div class="photo pi">TNL</div>
+      <div>
+        <h1>Tran Nguyen Le, D.Sc.</h1>
+        <p class="role" style="margin-top:8px">Tenure-Track Assistant Professor · Robotics and AI</p>
+        <p class="lead" style="margin:0">DTU Engineering Technology, Technical University of Denmark. Research in robotic manipulation, robot learning and machine learning/AI, aimed at robots that assist people in homes and hospitals.</p>
+        <div class="cvl"><a href="mailto:tngle@dtu.dk">tngle@dtu.dk</a><a href="https://scholar.google.fi/citations?user=aojXkrkAAAAJ&hl=en">Google Scholar</a><a href="https://orcid.org/0000-0003-1139-1943">ORCID</a><a href="https://orbit.dtu.dk/en/persons/tran-nguyen-le/">DTU Orbit</a><a href="https://trannguyenle.wordpress.com/">Personal website</a></div>
+      </div>
+    </div>
+  </div></header>
+  <section class="band" style="padding-top:20px"><div class="in" id="cvBody"></div></section>
+</div>
+
+<!-- ============ PUBLICATIONS ============ -->
+<style>
+.pbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+.pbar input{flex:1 1 260px;min-height:44px;font:16px Inter,sans-serif;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chip{min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.yh{font:800 22px Archivo,sans-serif;font-stretch:112%;margin:26px 0 4px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.pub{padding:14px 0;border-bottom:1px solid var(--line)}
+.pub .t{font-weight:600;font-size:16.5px}.pub .a{color:var(--mute);font-size:14.5px}.pub .a b{color:var(--ink);font-weight:600}
+.pub .v{font-size:14.5px;font-style:italic}.pub .l{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px;font-size:14px}
+.kind{font-style:normal;font-size:12px;font-weight:600;padding:1px 8px;border-radius:6px;background:var(--alt);margin-right:6px}
+.alt .kind{background:var(--card)}
+.tlink{font-size:12px;font-weight:600;text-decoration:none;padding:1px 8px;border-radius:6px;border:1px solid var(--line);color:var(--mute)}
+.lbl{font-size:13px;color:var(--mute);margin:6px 0 4px}
+</style>
+<div data-view="publications" hidden>
+  <header class="band ph"><div class="in"><h1>Publications</h1><p class="lead" style="margin-top:14px">Full list with citation counts on <a href="https://scholar.google.fi/citations?user=aojXkrkAAAAJ&hl=en">Google Scholar</a>.</p></div></header>
+  <section class="band"><div class="in">
+    <div class="pbar"><input id="q" type="search" placeholder="Search title, author or venue" aria-label="Search publications"></div>
+    <div class="lbl">Topic</div><div class="chips" id="topicChips"></div>
+    <div class="lbl">Type</div><div class="chips" id="kindChips"></div>
+    <div class="note" id="pcount" aria-live="polite"></div>
+    <div id="pubs"></div>
+  </div></section>
+</div>
+
+<!-- ============ NEWS ============ -->
+<style>
+.news{list-style:none;padding:0;margin:24px 0 0;border-top:2px solid var(--ink)}
+.news li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.news time{font:700 15px Archivo,sans-serif;font-stretch:112%;color:var(--red);white-space:nowrap}
+@media(max-width:520px){.news li{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<div data-view="news" hidden>
+  <header class="band ph"><div class="in"><h1>News</h1></div></header>
+  <section class="band" style="padding-top:8px"><div class="in"><ul class="news" id="allNews"></ul></div></section>
+</div>
+
+<!-- ============ JOIN ============ -->
+<style>
+.join{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:8px}
+.jc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}.jc p{color:var(--mute);font-size:15px;margin:8px 0 0}
+</style>
+<div data-view="join" hidden>
+  <header class="band ph"><div class="in"><h1>Join us</h1><p class="lead" style="margin-top:14px">We are always looking for motivated people who want to make robots genuinely useful. Write to <a href="mailto:tngle@dtu.dk">tngle@dtu.dk</a> with your CV, transcript and a few lines on what you would like to work on.</p></div></header>
+  <section class="band"><div class="in join">
+    <div class="jc"><h3>PhD & postdoc</h3><p>Openings are announced on DTU's job portal when funded. Enquiries with a research idea are welcome.</p></div>
+    <div class="jc"><h3>M.Sc. & B.Sc. projects</h3><p>Thesis and special-course projects in robot learning, VLA models, manipulation and perception, on real robot hardware.</p></div>
+    <div class="jc"><h3>Visiting researchers</h3><p>We host visiting students and researchers, and work with industry partners on applied robot learning.</p></div>
+  </div></section>
+</div>
+</main>
+
+<style>
+footer{background:#16181b;color:#c5c9ce;padding:40px max(5vw,16px) 24px;font-size:15px}
+footer .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px}
+footer b{display:block;color:#fff;margin-bottom:4px}footer a{color:#ff8a80}
+footer .bot{max-width:1240px;margin:28px auto 0;padding-top:16px;border-top:1px solid #2a2e33;font-size:13px;color:#8d949b}
+</style>
+<footer id="contact">
+  <div class="in">
+    <div><b>ROLAI · Robot Learning and Embodied AI</b>DTU Engineering Technology<br>Technical University of Denmark<br>Street address · building · room</div>
+    <div><b>Contact</b>Tran Nguyen Le<br><a href="mailto:tngle@dtu.dk">tngle@dtu.dk</a></div>
+    <div><b>Affiliations</b>DTU Engineering Technology<br>P1 Pioneer Centre for Artificial Intelligence</div>
+    <div><b>Elsewhere</b><a href="https://scholar.google.fi/citations?user=aojXkrkAAAAJ&hl=en">Google Scholar</a><br><a href="https://orbit.dtu.dk/en/persons/tran-nguyen-le/">DTU Orbit</a><br><a href="https://trannguyenle.wordpress.com/">Personal website</a></div>
+  </div>
+  <div class="bot">© <span id="yr">2026</span> ROLAI · Robot Learning and Embodied AI · DTU</div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const SITE='ROLAI';
+const R='var(--red)';
+const icons={
+ core:`<svg viewBox="0 0 32 32" fill="none" stroke="${R}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="10" width="18" height="14" rx="4"/><path d="M16 10V5M12 17h.01M20 17h.01M3 16v4M29 16v4"/></svg>`,
+ policies:`<svg viewBox="0 0 32 32" fill="none" stroke="${R}" stroke-width="2.2" stroke-linecap="round"><rect x="10" y="4" width="12" height="9" rx="3"/><path d="M16 13v5M6 24l10-6 10 6M6 24v4M16 18v10M26 24v4"/></svg>`,
+ manipulation:`<svg viewBox="0 0 32 32" fill="none" stroke="${R}" stroke-width="2.2" stroke-linecap="round"><path d="M10 4v12M22 4v12M8 16h16"/><rect x="11" y="19" width="10" height="9" rx="4"/></svg>`,
+ perception:`<svg viewBox="0 0 32 32" fill="none" stroke="${R}" stroke-width="2.2" stroke-linecap="round"><path d="M3 16s5-8 13-8 13 8 13 8-5 8-13 8S3 16 3 16z"/><circle cx="16" cy="16" r="4"/></svg>`,
+ assistive:`<svg viewBox="0 0 32 32" fill="none" stroke="${R}" stroke-width="2.2" stroke-linejoin="round"><path d="M5 15L16 5l11 10v12H5z"/><path d="M16 13v10M11 18h10" stroke-linecap="round"/></svg>`
+};
+const I={
+ mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+ li:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 10v9M5 5v.01M10 19v-9M10 14a4 4 0 018 0v5"/></svg>',
+ sch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5"/></svg>',
+ gh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4 1.5-4-2-6-2m12 4v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 00-1.3-3.2 4.2 4.2 0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 00-.1 3.2A4.6 4.6 0 004 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>',
+ ext:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg>'
+};
+
+/* ---------- BibTeX ---------- */
+const parseBib=src=>{
+  const out=[];let i=0;
+  while((i=src.indexOf('@',i))>=0){
+    const m=/^@(\w+)\s*\{\s*([^,\s]*)\s*,/.exec(src.slice(i));
+    if(!m){i++;continue}
+    const type=m[1].toLowerCase();
+    if(type==='comment'||type==='string'||type==='preamble'){i++;continue}
+    let j=i+m[0].length,depth=1,start=j;
+    while(j<src.length&&depth>0){if(src[j]==='{')depth++;else if(src[j]==='}')depth--;j++}
+    const body=src.slice(start,j-1),f={};
+    let k=0;
+    while(k<body.length){
+      const fm=/^\s*([\w-]+)\s*=\s*/.exec(body.slice(k));if(!fm)break;
+      k+=fm[0].length;let val='';
+      if(body[k]==='{'){let d=1,s=++k;while(k<body.length&&d>0){if(body[k]==='{')d++;else if(body[k]==='}')d--;k++}val=body.slice(s,k-1)}
+      else if(body[k]==='"'){let s=++k;while(k<body.length&&body[k]!=='"')k++;val=body.slice(s,k);k++}
+      else{const vm=/^[^,]*/.exec(body.slice(k));val=vm[0];k+=val.length}
+      f[fm[1].toLowerCase()]=val.trim();
+      const c=body.indexOf(',',k);k=c<0?body.length:c+1;
+    }
+    out.push({type,key:m[2],f});i=j;
+  }
+  return out;
+};
+const tex=s=>String(s||'').replace(/\\["'`^~=.]\{?([a-zA-Z])\}?/g,(m,c)=>{const map={'\\"':'\u0308',"\\'":'\u0301','\\`':'\u0300','\\^':'\u0302','\\~':'\u0303','\\=':'\u0304','\\.':'\u0307'};return (c+(map[m.slice(0,2)]||'')).normalize('NFC')}).replace(/\\o\b/g,'ø').replace(/\\aa\b/g,'å').replace(/\\ae\b/g,'æ').replace(/\\&/g,'&').replace(/--/g,'–').replace(/\$\\?\^\{?\s*(\d)\s*\}?\$/g,(m,d)=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).replace(/[{}]/g,'').replace(/\s+/g,' ').trim();
+const fmtName=n=>{n=tex(n);if(n==='others')return 'et al.';if(!n.includes(','))return n;const [last,first]=n.split(',').map(x=>x.trim());return first.split(/[\s]+/).map(p=>p.split('-').map(q=>q[0]?q[0]+'.':'').join('-')).join(' ')+' '+last};
+const isMe=n=>/(^|\s)T\.\s?(N\.\s)?(Nguyen\s)?Le$/.test(n)||/^T\. Nguyen Le$/.test(n);
+const toPub=e=>{
+  const f=e.f,venueRaw=tex(f.journal||f.booktitle||f.school||f.note||f.howpublished||'');
+  let k=f.pubtype||'';
+  if(!k){
+    if(/thesis/.test(e.type))k='Thesis';
+    else if(e.type==='unpublished'||e.type==='misc'||/arxiv/i.test(venueRaw))k='Preprint';
+    else if(e.type==='article')k='Journal';
+    else k=/workshop/i.test(venueRaw)?'Workshop':'Conference';
+  }
+  let v=venueRaw;
+  if(f.volume&&!/vol/i.test(v))v+=`, ${f.volume}${f.number?`(${f.number})`:''}`;
+  if(f.pages&&!/pp\./.test(v))v+=`, pp. ${tex(f.pages)}`;
+  if(e.type==='phdthesis'&&!/dissertation/i.test(v))v='Doctoral dissertation, '+v;
+  if(e.type==='mastersthesis'&&!/thesis/i.test(v))v='M.Sc. thesis, '+v;
+  const authors=(f.author||'').split(/\s+and\s+/).map(fmtName).filter(Boolean);
+  let u='',ul='';
+  if(f.doi){u='https://doi.org/'+f.doi.replace(/^https?:\/\/doi\.org\//,'');ul='DOI'}
+  else if(f.eprint){u='https://arxiv.org/abs/'+f.eprint;ul='arXiv'}
+  else if(f.url){u=f.url;ul=/arxiv/.test(f.url)?'arXiv':'Link'}
+  else{const ax=/arXiv:(\d{4}\.\d{4,5})/i.exec(venueRaw);if(ax){u='https://arxiv.org/abs/'+ax[1];ul='arXiv'}}
+  return {y:parseInt(f.year)||0,k,t:tex(f.title),authors,v,u,ul,g:(f.topics||'').split(/[,\s]+/).filter(Boolean)};
+};
+
+const load=p=>fetch(p,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(p+' '+r.status);return p.endsWith('.json')?r.json():r.text()});
+Promise.all(['data/research.json','data/news.json','data/team.json','data/alumni.json','data/cv.json','data/publications.bib'].map(load)).then(([research,news,team,alumni,cv,bib])=>{
+const {topics,projects}=research;
+const pubs=parseBib(bib).map(toPub).sort((a,b)=>(b.y||9999)-(a.y||9999)||0);
+pubs.sort((a,b)=>((b.y||9999)-(a.y||9999)));
+const tName=Object.fromEntries(topics.map(t=>[t.id,t.t]));
+const inTopic=(p,id)=>p.g.includes(id);
+const pubList=list=>{
+  let out='',cur=null;
+  for(const p of list){
+    if(p.y!==cur){cur=p.y;out+=`<div class="yh">${p.y||'In preparation'}</div>`}
+    const gs='https://scholar.google.com/scholar?q='+encodeURIComponent(p.t);
+    const au=p.authors.map(a=>isMe(a)?`<b>${esc(a)}</b>`:esc(a)).join(', ');
+    const tl=p.g.filter(g=>tName[g]).map(g=>`<a class="tlink" href="#${g}">${esc(tName[g])}</a>`).join('');
+    out+=`<div class="pub"><div class="t">${esc(p.t)}</div><div class="a">${au}</div><div class="v"><span class="kind">${esc(p.k)}</span>${esc(p.v)}</div><div class="l">${p.u?`<a href="${esc(p.u)}">${esc(p.ul)}</a>`:''}<a href="${gs}">Find on Scholar</a>${tl}</div></div>`;
+  }
+  return out||'<p class="note">No publications match.</p>';
+};
+
+/* research hub */
+const hubHTML=`<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="var(--red)"><path d="M50 12L84 50 50 88 16 50Z" stroke-width="1.6" opacity=".55" vector-effect="non-scaling-stroke"/><path d="M50 12V88M16 50H84" stroke-width="1.4" stroke-dasharray="4 5" opacity=".45" vector-effect="non-scaling-stroke"/></g></svg>`+
+ topics.slice(0,4).map((t,i)=>`<a class="nd n${i}" href="#${esc(t.id)}"><div class="ic">${icons[t.id]||icons.core}</div><h3>${esc(t.t)}</h3><p>${esc(t.s)}</p><span class="go">${pubs.filter(p=>inTopic(p,t.id)).length} papers →</span></a>`).join('')+
+ `<div class="core"><div class="ic">${icons.core}</div><h3>Embodied AI for human-centric environments</h3><p>Robots that autonomously and robustly perform human-like manipulation to assist people in homes and hospitals.</p></div>`;
+document.querySelectorAll('[data-hub]').forEach(h=>h.innerHTML=hubHTML);
+$('pubN').textContent=pubs.length;
+
+/* news */
+const newsHTML=n=>n.map(x=>`<li><time>${esc(x.date)}</time><span>${esc(x.text)}</span></li>`).join('');
+$('homeNews').innerHTML=newsHTML(news.slice(0,3));$('allNews').innerHTML=newsHTML(news);
+
+/* team */
+const photo=p=>`<div class="photo${p.pi?' pi':''}" aria-hidden="true">${esc(p.initials||'')}${p.photo?`<img src="${esc(p.photo)}" alt="" onerror="this.remove()">`:''}</div>`;
+const iconRow=p=>[['email','mail','Email'],['linkedin','li','LinkedIn'],['scholar','sch','Google Scholar'],['github','gh','GitHub']].filter(([k])=>p.placeholder||(p.links||{})[k]).map(([k,ic,l])=>`<a class="ico" href="${esc((p.links||{})[k]||'#team')}" aria-label="${l}" title="${l}">${I[ic]}</a>`).join('');
+$('core').innerHTML=team.people.map(p=>`<article class="mc">${photo(p)}<div class="mb"><h3>${esc(p.name)}</h3><p class="role">${esc(p.role)}</p><p>${esc(p.bio)}</p><div class="mf">${p.cv?`<a class="cv" href="#cv">CV ${I.ext}</a>`:'<span class="sp"></span>'}${iconRow(p)}</div></div></article>`).join('')+
+ (team.showComingSoon?`<article class="mc"><div class="photo soon">•••<small>Positions open</small></div><div class="mb"><h3>Coming soon</h3><p class="role">New team members</p><p>We are growing. New PhD students and postdocs will be announced here.</p><div class="mf"><a class="cv" href="#join">See open positions →</a></div></div></article>`:'');
+$('msc').innerHTML=team.msc.map(m=>`<div class="m"><div class="phc">${m.photo?`<img src="${esc(m.photo)}" alt="" style="width:64px;height:64px;border-radius:50%;object-fit:cover">`:'MSc'}</div><b>${esc(m.name||'M.Sc. student')}</b>${esc(m.topic||'Thesis topic')}</div>`).join('');
+$('collab').innerHTML=team.collaborators.map(c=>`<span>${esc(c)}</span>`).join('');
+$('partners').innerHTML=team.partners.map(c=>`<span>${esc(c)}</span>`).join('');
+$('alumni').innerHTML=alumni.map(r=>`<tr><td>${esc(r.name||'Name')}</td><td>${esc(r.degree)}</td><td>${esc(r.thesis||'Thesis title')}</td><td class="y">${esc(r.year||'Year')}</td><td>${esc(r.now||'Where they went')}</td></tr>`).join('');
+const piP=team.people.find(p=>p.pi);if(piP&&piP.photo)document.querySelector('.cvh .photo').innerHTML=esc(piP.initials)+`<img src="${esc(piP.photo)}" alt="" onerror="this.remove()">`;
+
+/* CV */
+$('cvBody').innerHTML=cv.map(s=>`<div class="cvs"><h2>${esc(s.section)}</h2><div>${s.html!=null?s.html:s.entries.map(e=>`<div class="ent"><div class="d">${esc(e.date)}</div><div><b>${esc(e.title)}</b><span>${esc(e.detail)}</span></div></div>`).join('')}</div></div>`).join('');
+
+/* topic page */
+const showTopic=t=>{
+  $('tIc').innerHTML=icons[t.id]||icons.core;$('tTitle').textContent=t.t;$('tLead').textContent=t.lead;
+  $('tBody').innerHTML=t.body.map(p=>`<p>${esc(p)}</p>`).join('');
+  $('tQs').innerHTML=t.qs.map(q=>`<li>${esc(q)}</li>`).join('');
+  $('tProj').innerHTML=t.pj.map(k=>projects[k]).filter(Boolean).map(p=>`<div class="pj">${esc(p.t)}<span>${esc(p.y)} · ${esc(p.f)}</span></div>`).join('');
+  const list=pubs.filter(p=>inTopic(p,t.id));
+  $('tCount').textContent=`${list.length} papers`;$('tPubs').innerHTML=pubList(list);
+  $('tNav').innerHTML='<span class="note" style="width:100%">Other topics</span>'+topics.filter(o=>o!==t).map(o=>`<a class="btn" href="#${esc(o.id)}">${esc(o.t)}</a>`).join('');
+  document.title=t.t+' · '+SITE;
+};
+
+/* publications page */
+let kind='All',topic='All';
+const q=$('q');
+$('kindChips').innerHTML=['All','Journal','Conference','Workshop','Preprint','Thesis'].map(k=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${k==='All'}">${k}</button>`).join('');
+$('topicChips').innerHTML=[['All','All topics'],...topics.map(t=>[t.id,t.t])].map(([id,l])=>`<button class="chip" type="button" data-t="${esc(id)}" aria-pressed="${id==='All'}">${esc(l)}</button>`).join('');
+const renderPubs=()=>{
+  const term=q.value.trim().toLowerCase();
+  const list=pubs.filter(p=>(kind==='All'||p.k===kind)&&(topic==='All'||inTopic(p,topic))&&(!term||(p.t+' '+p.authors.join(' ')+' '+p.v).toLowerCase().includes(term)));
+  $('pcount').textContent=`${list.length} of ${pubs.length} publications`;$('pubs').innerHTML=pubList(list);
+};
+$('kindChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;kind=b.dataset.k;$('kindChips').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));renderPubs()});
+$('topicChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;topic=b.dataset.t;$('topicChips').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));renderPubs()});
+q.addEventListener('input',renderPubs);renderPubs();
+
+/* router */
+const views=[...document.querySelectorAll('[data-view]')];
+const route=()=>{
+  const h=location.hash.slice(1)||'home';
+  const t=topics.find(x=>x.id===h);
+  const v=t?'topic':(views.some(x=>x.dataset.view===h)?h:'home');
+  views.forEach(x=>x.hidden=x.dataset.view!==v);
+  if(t)showTopic(t);else document.title=(v==='home'?'':(v==='cv'?'CV':v[0].toUpperCase()+v.slice(1))+' · ')+SITE+' · Robot Learning and Embodied AI';
+  const navKey=t?'research':(v==='cv'?'team':v);
+  document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===navKey)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(h==='contact')$('contact').scrollIntoView();else window.scrollTo(0,0);
+};
+addEventListener('hashchange',route);route();
+}).catch(err=>{console.error(err);const m=document.createElement('p');m.className='note';m.style.cssText='padding:16px;text-align:center';m.textContent='Some content could not load. If you opened this file directly, run a local web server instead (see README).';document.querySelector('main').prepend(m)});
+
+/* hero: cycle instructions across embodiments */
+const instr=[['“Hand me the cup”',0],['“Bring the tray to bed 3”',1],['“Fetch my medicine from the shelf”',2],['“Wipe the counter”',0],['“Help the patient sit up”',1],['“Put the groceries away”',2]];
+let i=0;
+const svg=$('heroSvg'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const step=()=>{
+  const [txt,r]=instr[i%instr.length];
+  $('instr').textContent=txt;
+  for(let k=0;k<3;k++){$('p'+k).classList.toggle('on',k===r);$('w'+k).classList.toggle('on',k===r)}
+  i++;
+};
+step();
+if(reduce){try{svg.pauseAnimations()}catch(e){}}else setInterval(step,2800);
+$('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
