@@ -1,0 +1,153 @@
+[
+  {
+    "section": "Research profile",
+    "html": "<p>My primary research interests are robotic manipulation, robot learning and machine learning/AI. The goal is to empower robots with the capability to autonomously and robustly perform human-like complex manipulation skills in human-centric environments such as homes and hospitals, to assist people in daily life.</p>"
+  },
+  {
+    "section": "Positions",
+    "entries": [
+      {
+        "date": "2025 – now",
+        "title": "Tenure-Track Assistant Professor in Mechatronics, Robotics and AI",
+        "detail": "DTU Engineering Technology, Technical University of Denmark"
+      },
+      {
+        "date": "2024 – 2025",
+        "title": "Data Scientist",
+        "detail": "Elekta, Finland"
+      },
+      {
+        "date": "2024",
+        "title": "Postdoctoral Researcher",
+        "detail": "Intelligent Robotics Group, Aalto University"
+      },
+      {
+        "date": "2022 – 2023",
+        "title": "Lead Data Scientist",
+        "detail": "Loisto AI, Finland"
+      },
+      {
+        "date": "2019 – 2023",
+        "title": "Doctoral Candidate",
+        "detail": "Intelligent Robotics Group, Aalto University"
+      },
+      {
+        "date": "2018 – 2019",
+        "title": "Research Assistant",
+        "detail": "Intelligent Robotics Group, Aalto University"
+      },
+      {
+        "date": "2018",
+        "title": "Research Assistant",
+        "detail": "Mechatronics Lab, Tampere University"
+      }
+    ]
+  },
+  {
+    "section": "Education",
+    "entries": [
+      {
+        "date": "2019 – 2023",
+        "title": "D.Sc. (PhD), Automation, Systems and Control Engineering",
+        "detail": "Aalto University · Dissertation: Harnessing the physical properties of objects for robotic grasping and manipulation · Supervisor: Prof. Ville Kyrki · Opponent: Prof. Roberto Calandra"
+      },
+      {
+        "date": "2017 – 2019",
+        "title": "M.Sc., Automation Engineering",
+        "detail": "Tampere University · Robotics, factory automation and industrial informatics · Graduated with distinction"
+      },
+      {
+        "date": "2016 – 2017",
+        "title": "B.Eng., Mechanical Engineering",
+        "detail": "VIA University College, Denmark · Erasmus+ double degree"
+      },
+      {
+        "date": "2013 – 2017",
+        "title": "B.Eng., Automation Engineering",
+        "detail": "Häme University of Applied Sciences · Graduated with distinction"
+      }
+    ]
+  },
+  {
+    "section": "Funding",
+    "entries": [
+      {
+        "date": "2026",
+        "title": "Towards AI-Driven Assistive Robotics in Healthcare and Household Domain",
+        "detail": "H.C. Ørsted Foundation · PI · DKK 78,000"
+      },
+      {
+        "date": "2026",
+        "title": "Developing an AI-Integrated Assistive Robot to Support Humans in Homes and Hospitals",
+        "detail": "Myhrwold Foundation · PI · DKK 100,000"
+      },
+      {
+        "date": "2026",
+        "title": "Beyond Free Space: Contact-Aware Vision–Language–Action Models",
+        "detail": "Research Council of Finland · International collaborator · ≈ EUR 1M total"
+      },
+      {
+        "date": "2025",
+        "title": "Towards Smart Assistive Robotics in Healthcare and Household Domain",
+        "detail": "Taumose Foundation · PI · DKK 50,000"
+      },
+      {
+        "date": "2019 – 2022",
+        "title": "IPALM: Interactive Perception-Action-Learning for Modelling Objects",
+        "detail": "Academy of Finland & European Commission · Main researcher"
+      }
+    ]
+  },
+  {
+    "section": "Honours & awards",
+    "entries": [
+      {
+        "date": "2024",
+        "title": "Encouragement Grant for Doctoral Research",
+        "detail": "Walter Ahlström Foundation (58 grants from 207 applicants)"
+      },
+      {
+        "date": "2024",
+        "title": "Third place, Open Science Award 2023",
+        "detail": "Aalto University"
+      },
+      {
+        "date": "2020",
+        "title": "Aalto ELEC Doctoral School Scholarship",
+        "detail": "For excellent progress in doctoral studies"
+      },
+      {
+        "date": "2017",
+        "title": "Academic Excellence Scholarship",
+        "detail": "Tampere University · Full tuition waiver and living allowance"
+      }
+    ]
+  },
+  {
+    "section": "Academic service",
+    "html": "<ul><li>Affiliated researcher, Danish P1 Pioneer Centre for Artificial Intelligence</li><li>Associate Editor: IEEE Robotics and Automation Letters; ICRA 2027; IROS 2024 and 2025</li><li>Co-organizer, Embodied AI and Perception for Autonomous Systems programme, P1 (2026–2028)</li><li>Co-organizer, workshop on AI for robots and embodied agents, D3A 4.0 (2026)</li><li>Co-organizer, ROMADO: 4th Workshop on Robotic Manipulation of Deformable Objects, IROS 2024</li><li>Reviewer: ICML, IJRR, T-RO, RA-L, ICRA, IROS, RSS</li><li>External PhD examiner, NTNU (Feb 2027)</li></ul>"
+  },
+  {
+    "section": "Supervision & advisory",
+    "html": "<ul><li>Advisor or co-advisor of 3 PhD, 10 M.Sc. and more than 15 B.Sc. students since 2022</li><li>Scientific advisor in robot learning: Hyletic AI (Denmark), HIVE Robots (Denmark), VinRobotics (Vietnam)</li></ul>"
+  },
+  {
+    "section": "Invited talks",
+    "entries": [
+      {
+        "date": "Oct 2026",
+        "title": "Towards Generalist Robot Policies in Human-Centric Environments",
+        "detail": "Personal Robotics Lab, Imperial College London"
+      },
+      {
+        "date": "2023",
+        "title": "Exploring and Exploiting Object Physical Properties for Robotic Grasping and Manipulation",
+        "detail": "VNCR Young Talents Seminar"
+      }
+    ]
+  },
+  {
+    "section": "Publications",
+    "html": "<p>20 journal, conference and workshop papers and 1 technical report · h-index 9 · 360 citations (Google Scholar, 2026).</p><a class=\"btn\" href=\"#publications\">Full publication list</a>"
+  }
+]

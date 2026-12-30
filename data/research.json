@@ -1,0 +1,108 @@
+{
+  "topics": [
+    {
+      "id": "policies",
+      "t": "Generalist robot policies",
+      "s": "Vision-language-action models that transfer across tasks, environments and robot bodies.",
+      "lead": "One policy for many robots: we build vision-language-action (VLA) and foundation models that control arms, humanoids and mobile manipulators, and adapt to new tasks and embodiments from little data.",
+      "body": [
+        "Large pretrained robot policies promise general-purpose manipulation, but today they still need large amounts of task-specific data, struggle with contact-rich tasks and rarely carry over to a new robot body. Our work focuses on making these models data-efficient to adapt, efficient to run, and grounded in physical interaction.",
+        "We study post-training and fine-tuning strategies, efficient action-expert architectures, geometric inductive biases, input augmentation for semantically complex instructions, and learning from imperfect demonstrations and the robot's own experience."
+      ],
+      "qs": [
+        "How can one policy control robots with very different bodies, from arms to humanoids?",
+        "How little data does it take to adapt a VLA model to a new task, robot or environment?",
+        "How do we give generalist policies an understanding of contact and force, not just free-space motion?",
+        "How can robots keep improving from their own experience after deployment?"
+      ],
+      "pj": [
+        "free",
+        "orsted"
+      ]
+    },
+    {
+      "id": "manipulation",
+      "t": "Dexterous & deformable manipulation",
+      "s": "Grasping and manipulating soft, deformable and everyday objects, in simulation and on real robots.",
+      "lead": "Homes and hospitals are full of soft, deformable and fragile things. We develop methods for robots to grasp and manipulate them reliably, from data-driven grasp synthesis to dynamic manipulation.",
+      "body": [
+        "Most grasping research assumes rigid objects. We model how objects deform under contact, and use that to synthesize and evaluate grasps, plan manipulation sequences and control soft and multi-fingered hands safely.",
+        "Our tools range from physics-based simulation and generative grasp sampling to imitation learning for dynamic manipulation of cloth-like objects on hardware with real constraints."
+      ],
+      "qs": [
+        "How should a robot grasp an object that changes shape when touched?",
+        "How can we measure grasp quality on deformable objects?",
+        "How can soft and multi-fingered hands grasp safely with force control?",
+        "How do learned skills transfer to hardware with speed and torque limits?"
+      ],
+      "pj": [
+        "ipalm"
+      ]
+    },
+    {
+      "id": "assistive",
+      "t": "Robots in homes and hospitals",
+      "s": "Taking robot learning from the lab to real homes, hospitals and stores, safely and with people in the loop.",
+      "lead": "Our applications are assistive: robots that support patients, carers and people at home. That requires systems that are safe, learn from human feedback and work outside the lab.",
+      "body": [
+        "We study how robots learn human preferences and constraints through feedback in shared autonomy, how to make learned controllers robust to sensor errors and unsafe situations, and how to bring data-efficient robot learning to real deployments such as hospital wards, homes and retail stores with humanoid robots.",
+        "This direction is supported by Danish foundations funding assistive robotics in healthcare and household settings."
+      ],
+      "qs": [
+        "How can robots learn what people do and do not want from their feedback?",
+        "How do we make learned controllers safe and robust in real environments?",
+        "What does it take to move a learned policy from the lab to a hospital or store?"
+      ],
+      "pj": [
+        "orsted",
+        "myhr",
+        "taum"
+      ]
+    },
+    {
+      "id": "perception",
+      "t": "Physical understanding & multimodal perception",
+      "s": "Combining vision, touch and force to understand how objects physically behave.",
+      "lead": "Robots need to know more than what an object looks like. We combine vision, touch and force to estimate physical properties such as friction, stiffness and material type, and use them for planning and control.",
+      "body": [
+        "Physical properties are often invisible to a camera but decisive for a successful grasp. We develop probabilistic and learning-based estimators that fuse visual and haptic measurements, and interactive perception methods where the robot probes an object to learn about it.",
+        "We also predict contact between deformable and rigid objects from geometry, and work on efficient visual foundation models for robot perception."
+      ],
+      "qs": [
+        "How can a robot estimate friction or stiffness before and during a grasp?",
+        "What can a robot learn about a material by interacting with it?",
+        "How can contact be predicted from geometric features alone?"
+      ],
+      "pj": [
+        "ipalm"
+      ]
+    }
+  ],
+  "projects": {
+    "orsted": {
+      "y": "2026",
+      "t": "Towards AI-Driven Assistive Robotics in Healthcare and Household Domain: From the Lab to the Real World",
+      "f": "H.C. Ørsted Foundation · PI"
+    },
+    "myhr": {
+      "y": "2026",
+      "t": "Developing an AI-Integrated Assistive Robot to Support Humans in Homes and Hospitals",
+      "f": "Myhrwold Foundation · PI"
+    },
+    "free": {
+      "y": "2026",
+      "t": "Beyond Free Space: Large-Scale Training of Contact-Aware Vision–Language–Action Models",
+      "f": "Research Council of Finland · International collaborator"
+    },
+    "taum": {
+      "y": "2025",
+      "t": "Towards Smart Assistive Robotics in Healthcare and Household Domain",
+      "f": "Taumose Foundation · PI"
+    },
+    "ipalm": {
+      "y": "2019–2022",
+      "t": "IPALM: Interactive Perception-Action-Learning for Modelling Objects",
+      "f": "Academy of Finland & European Commission · Main researcher"
+    }
+  }
+}
